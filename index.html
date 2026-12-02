@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b5bdb">
+<title>瑞文标准推理测验 · 60题图形推理</title>
+<meta property="og:title" content="瑞文标准推理测验 · 60题图形推理">
+<meta property="og:description" content="A–E 五组共 60 题，非文字图形推理，约 40 分钟，附常模百分位报告。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧩</text></svg>">
+<!-- 瑞文标准推理测验 SPM · 60题 · 纯前端本地计分 · 不收集任何个人信息 -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+     background:linear-gradient(165deg,#f4f6fd 0%,#eef2fb 55%,#f2f0fd 100%);
+     color:#2c3242;min-height:100vh;min-height:100dvh}
+.wrap{max-width:560px;margin:0 auto;padding:26px 18px 60px}
+.screen{animation:fade .4s ease}
+[hidden]{display:none!important}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card{background:#fff;border:1px solid #e6eaf5;border-radius:20px;padding:26px 22px;
+      box-shadow:0 10px 30px rgba(59,91,219,.09)}
+
+/* ---------- 首页 ---------- */
+.brand{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:16px}
+.brand-badge{width:48px;height:48px;border-radius:15px;
+  background:linear-gradient(135deg,#3b5bdb,#6f8cf7);display:flex;align-items:center;
+  justify-content:center;font-size:24px;box-shadow:0 6px 18px rgba(59,91,219,.35)}
+h1{font-size:24px;line-height:1.45;text-align:center;font-weight:800;letter-spacing:.5px}
+h1 .accent{background:linear-gradient(135deg,#3b5bdb,#8b5cf6);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:12px;color:#7b849c;font-size:13.5px;line-height:1.85;text-align:center}
+.meta-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.badge{font-size:11.5px;padding:6px 12px;border-radius:99px;background:#f4f6fd;
+  color:#5b6b8c;border:1px solid #e2e8f7;font-weight:600}
+.groups-preview{margin-top:20px;background:#f7f9fd;border:1px solid #e6eaf5;
+  border-radius:14px;padding:16px}
+.groups-preview h3{font-size:12px;letter-spacing:1.5px;color:#3b5bdb;font-weight:800;margin-bottom:12px}
+.gp-row{display:flex;align-items:center;gap:10px;font-size:12.5px;padding:5px 0}
+.gp-tag{flex-shrink:0;width:22px;height:22px;border-radius:7px;background:#e4ebfc;color:#3b5bdb;
+  font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.gp-name{flex:1;color:#4a5570;font-weight:700}
+.gp-desc{font-size:11px;color:#939db5}
+.age-box{margin-top:18px}
+.age-box label{display:block;font-size:12.5px;color:#5b6b8c;font-weight:700;margin-bottom:8px}
+.age-sel{width:100%;padding:13px 14px;border:1.5px solid #e2e8f7;border-radius:12px;
+  font-size:15px;font-family:inherit;color:#2c3242;background:#fff;font-weight:600}
+.age-sel:focus{outline:none;border-color:#3b5bdb}
+.start-btn{display:block;width:100%;margin-top:18px;border:none;border-radius:16px;
+  padding:18px;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;color:#fff;
+  background:linear-gradient(135deg,#3b5bdb,#6f8cf7);box-shadow:0 10px 26px rgba(59,91,219,.32);
+  transition:.16s}
+.start-btn:active{transform:scale(.975)}
+.disclaim{margin-top:20px;text-align:center;font-size:11.5px;color:#9aa3b8;line-height:1.9}
+
+/* ---------- 答题 ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px}
+.page-tag{font-size:12px;color:#3b5bdb;background:#eef2fd;padding:6px 12px;
+  border-radius:99px;font-weight:700;white-space:nowrap}
+.grp-tag{font-size:11px;color:#7b849c;background:#f4f6fd;padding:5px 10px;
+  border-radius:99px;font-weight:700;white-space:nowrap}
+.exit-mini{width:36px;height:36px;border-radius:50%;background:#fff;border:1.5px solid #e2e8f7;
+  color:#939db5;font-size:15px;cursor:pointer;font-family:inherit;display:flex;
+  align-items:center;justify-content:center;padding:0;line-height:1;flex-shrink:0}
+.exit-mini:active{transform:scale(.92);background:#f6f8fd}
+.progress{height:5px;background:#e4ebfc;border-radius:99px;overflow:hidden;margin-bottom:8px}
+.progress i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#3b5bdb,#8b5cf6);transition:width .28s}
+.progress-txt{font-size:11.5px;color:#939db5;text-align:right;margin-bottom:16px;font-weight:600}
+
+.qnum{font-size:12px;color:#939db5;margin-bottom:12px;font-weight:800;letter-spacing:2px}
+
+/* 题图 */
+.fig-box{background:#fff;border:1.5px solid #e6eaf5;border-radius:16px;padding:10px;
+  text-align:center;position:relative;overflow:hidden}
+.fig-box img{max-width:100%;height:auto;display:block;margin:0 auto}
+.fig-loading{font-size:13px;color:#9aa3b8;padding:40px 0}
+
+/* 选项（编号按钮，对应图中下方的小图） */
+.opts{margin-top:16px}
+.opts-label{font-size:12.5px;color:#7b849c;font-weight:700;margin-bottom:10px;text-align:center}
+.opt-grid{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.opt-btn{flex:1;min-width:52px;max-width:72px;height:52px;border:1.5px solid #e2e8f7;
+  background:#fff;border-radius:12px;cursor:pointer;transition:.15s;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;font-weight:800;color:#7b849c;font-family:inherit}
+.opt-btn:active{transform:scale(.94)}
+.opt-btn.on{border-color:#3b5bdb;background:#3b5bdb;color:#fff;
+  box-shadow:0 4px 14px rgba(59,91,219,.3)}
+
+.prev-bottom{display:block;width:100%;margin-top:16px;background:#fff;border:1.5px solid #e2e8f7;
+  color:#5b6b8c;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;padding:14px;
+  border-radius:14px;transition:.15s}
+.prev-bottom:active{transform:scale(.98);background:#f6f8fd}
+.prev-bottom:disabled{opacity:.32;cursor:not-allowed}
+
+/* ---------- 结果 ---------- */
+.rhead{border-radius:20px;padding:30px 20px 26px;color:#fff;text-align:center;
+  position:relative;overflow:hidden}
+.rhead::after{content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 80% 8%,rgba(255,255,255,.22),transparent 52%)}
+.rh-grade{font-size:13px;font-weight:800;letter-spacing:4px;opacity:.95;position:relative}
+.rh-score{font-size:54px;font-weight:800;margin-top:4px;line-height:1.05;
+  text-shadow:0 2px 14px rgba(0,0,0,.18);position:relative}
+.rh-score small{font-size:16px;font-weight:700;opacity:.85;margin-left:3px}
+.rh-sub{margin-top:8px;font-size:12.5px;opacity:.92;position:relative}
+.rh-stats{display:flex;margin-top:20px;position:relative;
+  background:rgba(255,255,255,.16);border-radius:14px;overflow:hidden}
+.rh-stat{flex:1;padding:13px 6px;text-align:center}
+.rh-stat+.rh-stat{border-left:1px solid rgba(255,255,255,.2)}
+.rh-stat b{display:block;font-size:19px;font-weight:800;line-height:1.2}
+.rh-stat span{font-size:10.5px;opacity:.85;display:block;margin-top:3px}
+
+.sect{margin-top:16px;background:#fff;border:1px solid #e6eaf5;border-radius:16px;padding:18px}
+.sect h3{font-size:12.5px;letter-spacing:1.5px;margin-bottom:14px;font-weight:800;color:#3b5bdb}
+.sect p{font-size:14px;line-height:1.9;color:#4a5570}
+
+#radarbox{text-align:center}
+#radarbox svg{max-width:280px;width:100%;height:auto}
+
+.gbar{display:flex;align-items:center;gap:9px;margin-bottom:13px}
+.gbar:last-child{margin-bottom:0}
+.gbar-name{flex-shrink:0;width:64px;font-size:12.5px;font-weight:700;color:#4a5570}
+.gbar-track{flex:1;height:9px;background:#f0f3fa;border-radius:99px;overflow:hidden}
+.gbar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#3b5bdb,#6f8cf7)}
+.gbar-val{flex-shrink:0;width:38px;text-align:right;font-size:12.5px;font-weight:800;color:#2c3242}
+
+.ftable{width:100%;border-collapse:collapse;margin-top:4px}
+.ftable th{font-size:11px;color:#939db5;font-weight:700;text-align:right;padding:6px 4px;
+  border-bottom:1px solid #eef1f8}
+.ftable th:first-child{text-align:left}
+.ftable td{font-size:12.5px;padding:8px 4px;text-align:right;border-bottom:1px solid #f5f7fc;
+  color:#4a5570}
+.ftable td:first-child{text-align:left;font-weight:700;color:#2c3242}
+.ftable tr:last-child td{border-bottom:none}
+
+.warn-box{margin-top:16px;background:#f7f9fd;border:1px solid #e6eaf5;border-radius:14px;
+  padding:15px;font-size:12.5px;line-height:1.85;color:#6b7590}
+.warn-box b{color:#3b5bdb}
+
+.btn{display:block;width:100%;border:none;border-radius:15px;padding:16px;font-size:15.5px;
+  font-weight:700;cursor:pointer;margin-top:14px;font-family:inherit;transition:.15s}
+.btn-main{background:linear-gradient(135deg,#3b5bdb,#6f8cf7);color:#fff;
+  box-shadow:0 8px 22px rgba(59,91,219,.3)}
+.btn-ghost{background:#fff;color:#7b849c;border:1.5px solid #e6eaf5}
+.btn:active{transform:scale(.975)}
+#toast{position:fixed;left:50%;bottom:38px;transform:translateX(-50%);background:#2c3242;
+  color:#fff;font-size:13px;padding:11px 20px;border-radius:99px;
+  box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:9}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= 首页 ================= -->
+  <div id="landing" class="screen">
+    <div class="card">
+      <div class="brand"><div class="brand-badge">🧩</div></div>
+      <h1>瑞文<span class="accent">标准推理测验</span></h1>
+      <p class="sub">60 题纯图形推理，不看知识、不看学历，<br>测的是你发现规律、解决问题的能力。</p>
+
+      <div class="meta-row">
+        <span class="badge">60 题</span>
+        <span class="badge">约 40 分钟</span>
+        <span class="badge">5 个组别</span>
+        <span class="badge">本地计分</span>
+      </div>
+
+      <div class="groups-preview">
+        <h3>五个组别，难度递增</h3>
+        <div class="gp-row"><span class="gp-tag">A</span><span class="gp-name">知觉辨别</span><span class="gp-desc">图形比较与想象</span></div>
+        <div class="gp-row"><span class="gp-tag">B</span><span class="gp-name">类同比较</span><span class="gp-desc">类同比较、图形组合</span></div>
+        <div class="gp-row"><span class="gp-tag">C</span><span class="gp-name">比较推理</span><span class="gp-desc">比较推理与图形组合</span></div>
+        <div class="gp-row"><span class="gp-tag">D</span><span class="gp-name">系列关系</span><span class="gp-desc">系列关系、图形套合</span></div>
+        <div class="gp-row"><span class="gp-tag">E</span><span class="gp-name">抽象推理</span><span class="gp-desc">套合、互换等抽象推理</span></div>
+      </div>
+
+      <div class="age-box">
+        <label for="agesel">选择你的年龄组（用于常模对照）</label>
+        <select id="agesel" class="age-sel"></select>
+      </div>
+
+      <button class="start-btn" onclick="start()">开始测验 →</button>
+
+      <p class="disclaim">
+        📋 每题大图中缺少一块，从下方小图中选出最合适的一张<br>
+        本测验结果仅供自我了解参考，<b>不构成智力评定或临床诊断</b>
+      </p>
+    </div>
+  </div>
+
+  <!-- ================= 答题（一题一屏） ================= -->
+  <div id="quiz" class="screen" hidden>
+    <div class="topbar">
+      <span class="page-tag" id="pagetag">第 1 / 60 题</span>
+      <span class="grp-tag" id="grptag">A 组</span>
+      <button class="exit-mini" onclick="quit()" aria-label="退出">✕</button>
+    </div>
+    <div class="progress"><i id="pbar"></i></div>
+    <div class="progress-txt" id="ptxt">已完成 0 / 60</div>
+    <div class="card" id="qcard"></div>
+    <button class="prev-bottom" id="prevbtn" onclick="prevQ()">◀ 上一题</button>
+  </div>
+
+  <!-- ================= 结果 ================= -->
+  <div id="result" class="screen" hidden></div>
+
+  <div id="toast" hidden>已复制，去发给朋友吧 ✿</div>
+</div>
+
+<script src="raven.js"></script>
+<script>
+/* ============================================================
+ * 瑞文测验页面逻辑
+ * 依赖 raven.js（QUESTIONS / calculate / AGE_OPTIONS / SET_INFO）
+ * ============================================================ */
+
+var TOTAL = 60;
+var answers = {};          // { 'A1': 3, ... }
+var idx = 0;
+var ageKey = '20';
+var LOCK_MS = 200;
+var locked = false;
+
+function $(id){ return document.getElementById(id); }
+function show(s){
+  ['landing','quiz','result'].forEach(function(x){ $(x).hidden = (x !== s); });
+  window.scrollTo(0,0);
+}
+
+/* ---------- 初始化年龄下拉 ---------- */
+(function initAge(){
+  var sel = $('agesel');
+  RAVEN.AGE_OPTIONS.forEach(function(pair){
+    var o = document.createElement('option');
+    o.value = pair[0];
+    o.textContent = pair[1];
+    if (pair[0] === '20') o.selected = true;
+    sel.appendChild(o);
+  });
+  sel.onchange = function(){ ageKey = sel.value; };
+})();
+
+/* ---------- 开始 ---------- */
+function start(){
+  ageKey = $('agesel').value || '20';
+  answers = {};
+  idx = 0;
+  locked = false;
+  renderQ();
+  show('quiz');
+}
+
+function quit(){
+  if (answeredCount() > 0 && !confirm('退出后本次作答不会保存，确定退出吗？')) return;
+  show('landing');
+}
+
+function answeredCount(){
+  var n = 0;
+  for (var k in answers) if (answers[k]) n++;
+  return n;
+}
+
+/* ---------- 渲染当前题 ---------- */
+function renderQ(){
+  var q = RAVEN.QUESTIONS[idx];
+  var html = '';
+
+  html += '<div class="qnum">第 ' + (idx+1) + ' / ' + TOTAL + ' 题 · ' + q.id + '</div>';
+
+  // 题图（整张图含题面和下方选项小图）
+  html += '<div class="fig-box" id="figbox">';
+  html +=   '<img src="' + q.img + '" alt="' + q.id + '" ' +
+            'onerror="this.parentNode.innerHTML=\'<span class=fig-loading>题图加载失败，请刷新重试</span>\'">';
+  html += '</div>';
+
+  // 选项（编号按钮）
+  html += '<div class="opts">';
+  html +=   '<div class="opts-label">对照图中下方的小图，选出能补全图案的那一块</div>';
+  html +=   '<div class="opt-grid">';
+  for (var i = 1; i <= q.optionCount; i++){
+    var cls = 'opt-btn' + (answers[q.id] === i ? ' on' : '');
+    html += '<button type="button" class="' + cls + '" data-i="' + i +
+            '" onclick="pick(' + i + ')">' + i + '</button>';
+  }
+  html +=   '</div>';
+  html += '</div>';
+
+  $('qcard').innerHTML = html;
+
+  // 顶部
+  $('pagetag').textContent = '第 ' + (idx+1) + ' / ' + TOTAL + ' 题';
+  $('grptag').textContent = q.group + ' 组 · ' + RAVEN.SET_INFO[q.group].name;
+  var done = answeredCount();
+  $('pbar').style.width = (done / TOTAL * 100) + '%';
+  $('ptxt').textContent = '已完成 ' + done + ' / ' + TOTAL;
+  $('prevbtn').disabled = (idx === 0);
+
+  preload(idx + 1);
+}
+
+/* ---------- 预取下一题图 ---------- */
+var preloaded = {};
+function preload(i){
+  if (i >= TOTAL || preloaded[i]) return;
+  preloaded[i] = true;
+  var img = new Image();
+  img.src = RAVEN.QUESTIONS[i].img;
+}
+
+/* ---------- 选择 ---------- */
+function pick(v){
+  if (locked) return;
+  locked = true;
+
+  var q = RAVEN.QUESTIONS[idx];
+  answers[q.id] = v;
+
+  // 选中反馈
+  var btns = document.querySelectorAll('#qcard .opt-btn');
+  for (var i = 0; i < btns.length; i++){
+    btns[i].classList.remove('on');
+    if (parseInt(btns[i].getAttribute('data-i'), 10) === v){
+      btns[i].classList.add('on');
+    }
+  }
+
+  // 进度即时更新
+  var done = answeredCount();
+  $('pbar').style.width = (done / TOTAL * 100) + '%';
+  $('ptxt').textContent = '已完成 ' + done + ' / ' + TOTAL;
+
+  setTimeout(function(){
+    locked = false;
+    if (idx < TOTAL - 1){
+      idx++;
+      renderQ();
+      window.scrollTo(0,0);
+    } else {
+      // 最后一题：检查漏答
+      var miss = -1;
+      for (var k = 0; k < TOTAL; k++){
+        if (!answers[RAVEN.QUESTIONS[k].id]){ miss = k; break; }
+      }
+      if (miss >= 0){
+        idx = miss;
+        renderQ();
+        window.scrollTo(0,0);
+        alert('还有题目未作答，已跳转到第 ' + (miss+1) + ' 题。');
+        return;
+      }
+      renderQ();
+      renderResult();
+    }
+  }, LOCK_MS);
+}
+
+/* ---------- 上一题 ---------- */
+function prevQ(){
+  if (locked) return;
+  if (idx === 0) return;
+  idx--;
+  renderQ();
+  window.scrollTo(0,0);
+}
+
+/* ============================================================
+ * 结果
+ * ============================================================ */
+function renderResult(){
+  var r = RAVEN.calculate(answers, ageKey);
+  var g = r.grade;
+  var html = '';
+
+  /* ---- 头部 ---- */
+  html += '<div class="rhead" style="background:linear-gradient(140deg,' +
+          g.color + ',' + lighten(g.color) + ')">';
+  html +=   '<div class="rh-grade">' + g.level + ' · ' + g.label + '</div>';
+  html +=   '<div class="rh-score">' + r.total + '<small>/ 60</small></div>';
+  html +=   '<div class="rh-sub">' + g.text + '</div>';
+  html +=   '<div class="rh-stats">';
+  html +=     '<div class="rh-stat"><b>' + r.accuracy + '%</b><span>正确率</span></div>';
+  html +=     '<div class="rh-stat"><b>' + r.percentile.display + '</b><span>百分等级</span></div>';
+  html +=     '<div class="rh-stat"><b>' + ageLabel() + '</b><span>年龄组</span></div>';
+  html +=   '</div>';
+  html += '</div>';
+
+  /* ---- 百分位解释 ---- */
+  html += '<div class="sect"><h3>◆ 你的成绩意味着什么</h3>';
+  html += '<p>你答对了 <b>' + r.total + ' / 60</b> 题，在「' + ageLabel() + '」年龄组中，' +
+          '超过了约 <b>' + (r.percentile.band >= 95 ? '95' : r.percentile.band) + '%</b> 的同龄人。</p>';
+  html += '<p style="margin-top:10px">对应智力水平：<b>' + g.level + '（' + g.label + '）</b>——' + g.text + '。</p>';
+  html += '<p style="margin-top:10px;font-size:12.5px;color:#7b849c">' +
+          '百分等级的含义：百分等级 75 表示你高于 75% 的同龄人，' +
+          '这不是「正确率」，也不是「得分百分比」。</p>';
+  html += '</div>';
+
+  /* ---- 雷达图 ---- */
+  html += '<div class="sect"><h3>◆ 五组能力分布</h3><div id="radarbox"></div></div>';
+
+  /* ---- 分组条 ---- */
+  html += '<div class="sect"><h3>◆ 各组分项得分</h3>';
+  RAVEN.SET_ORDER.forEach(function(gr){
+    var d = r.byGroup[gr];
+    var pct = Math.round(d.correct / d.total * 100);
+    html += '<div class="gbar">';
+    html +=   '<span class="gbar-name">' + gr + ' ' + RAVEN.SET_INFO[gr].name + '</span>';
+    html +=   '<span class="gbar-track"><i class="gbar-fill" style="width:' + pct + '%"></i></span>';
+    html +=   '<span class="gbar-val">' + d.correct + '/12</span>';
+    html += '</div>';
+  });
+  html += '</div>';
+
+  /* ---- 分级对照表 ---- */
+  html += '<div class="sect"><h3>◆ 智力水平分级标准</h3>';
+  html += '<table class="ftable">';
+  html += '<tr><th>等级</th><th>百分位</th><th>水平</th></tr>';
+  RAVEN.GRADES.forEach(function(gd, i){
+    var range = i === 0 ? '≥95' :
+                (i === RAVEN.GRADES.length - 1 ? '<5' :
+                 (gd.min + '–' + RAVEN.GRADES[i-1].min));
+    var mark = (gd.level === g.level) ? ' ←你的位置' : '';
+    html += '<tr><td>' + gd.level + mark + '</td><td>' + range + '</td><td>' + gd.text + '</td></tr>';
+  });
+  html += '</table></div>';
+
+  /* ---- 说明 ---- */
+  html += '<div class="warn-box">';
+  html += '<b>关于这份结果</b><br>';
+  html += '· 瑞文测验测的是<b>图形推理能力</b>，是智力的一部分，不是全部；<br>';
+  html += '· 常模为「中国城市修订版（1985）」，年代较早，结果仅供参考；<br>';
+  html += '· 测验时如果疲劳、分心，会影响成绩，可换个状态重测；<br>';
+  html += '· 本结果<b>不构成智力评定或临床诊断</b>，请勿用于入学、招聘等正式用途。';
+  html += '</div>';
+
+  /* ---- 按钮 ---- */
+  html += '<button class="btn btn-main" onclick="copyResult()">复制结果文案 📋</button>';
+  html += '<button class="btn btn-ghost" onclick="start()">重新测验 ↺</button>';
+
+  $('result').innerHTML = html;
+  show('result');
+  drawRadar(r);
+}
+
+function ageLabel(){
+  for (var i = 0; i < RAVEN.AGE_OPTIONS.length; i++){
+    if (RAVEN.AGE_OPTIONS[i][0] === ageKey) return RAVEN.AGE_OPTIONS[i][1];
+  }
+  return ageKey;
+}
+
+function lighten(hex){
+  var n = parseInt(hex.slice(1), 16);
+  var r = Math.min(255, ((n >> 16) & 255) + 70);
+  var gg = Math.min(255, ((n >> 8) & 255) + 70);
+  var b = Math.min(255, (n & 255) + 70);
+  return '#' + ((1 << 24) + (r << 16) + (gg << 8) + b).toString(16).slice(1);
+}
+
+/* ---------- 五轴雷达图 ---------- */
+function drawRadar(r){
+  var cx = 150, cy = 148, R = 88;
+  var n = 5;
+  function pt(i, radius){
+    var ang = (-90 + i * 360 / n) * Math.PI / 180;
+    return [cx + radius * Math.cos(ang), cy + radius * Math.sin(ang)];
+  }
+  var s = '<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">';
+
+  [0.25, 0.5, 0.75, 1].forEach(function(g){
+    var d = '';
+    for (var i = 0; i < n; i++){
+      var p = pt(i, R * g);
+      d += (i === 0 ? 'M' : 'L') + p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+    }
+    s += '<path d="' + d + 'Z" fill="none" stroke="#e8edf9" stroke-width="1"/>';
+  });
+
+  for (var i = 0; i < n; i++){
+    var p = pt(i, R);
+    s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) +
+         '" y2="' + p[1].toFixed(1) + '" stroke="#eef2fb" stroke-width="1"/>';
+  }
+
+  var d2 = '';
+  for (var j = 0; j < n; j++){
+    var gr = RAVEN.SET_ORDER[j];
+    var ratio = r.byGroup[gr].correct / 12;
+    var q = pt(j, R * ratio);
+    d2 += (j === 0 ? 'M' : 'L') + q[0].toFixed(1) + ' ' + q[1].toFixed(1);
+  }
+  s += '<path d="' + d2 + 'Z" fill="rgba(59,91,219,.2)" stroke="#3b5bdb" stroke-width="2" ' +
+       'stroke-linejoin="round"/>';
+
+  for (var k = 0; k < n; k++){
+    var gr2 = RAVEN.SET_ORDER[k];
+    var rk = r.byGroup[gr2].correct / 12;
+    var pk = pt(k, R * rk);
+    s += '<circle cx="' + pk[0].toFixed(1) + '" cy="' + pk[1].toFixed(1) +
+         '" r="3.4" fill="#3b5bdb"/>';
+  }
+
+  for (var m = 0; m < n; m++){
+    var lp = pt(m, R + 24);
+    var anchor = 'middle';
+    if (lp[0] > cx + 6) anchor = 'start';
+    else if (lp[0] < cx - 6) anchor = 'end';
+    var gname = RAVEN.SET_ORDER[m];
+    s += '<text x="' + lp[0].toFixed(1) + '" y="' + (lp[1] + 4).toFixed(1) +
+         '" font-size="11" fill="#5b6b8c" text-anchor="' + anchor +
+         '" font-weight="700">' + gname + '</text>';
+  }
+
+  s += '</svg>';
+  $('radarbox').innerHTML = s;
+}
+
+/* ---------- 复制结果 ---------- */
+function copyResult(){
+  var r = RAVEN.calculate(answers, ageKey);
+  var lines = [];
+  lines.push('【瑞文标准推理测验 · 结果】');
+  lines.push('答对：' + r.total + ' / 60（正确率 ' + r.accuracy + '%）');
+  lines.push('年龄组：' + ageLabel());
+  lines.push('百分等级：' + r.percentile.display);
+  lines.push('智力水平：' + r.grade.level + '（' + r.grade.label + '）');
+  lines.push('');
+  lines.push('分项得分：');
+  RAVEN.SET_ORDER.forEach(function(g){
+    lines.push('· ' + g + ' 组 ' + RAVEN.SET_INFO[g].name + '：' +
+               r.byGroup[g].correct + '/12');
+  });
+  lines.push('');
+  lines.push('※ 仅供自我了解参考，不构成智力评定或临床诊断');
+
+  var txt = lines.join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done, fallback);
+  } else { fallback(); }
+
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e){}
+    ta.remove(); done();
+  }
+  function done(){
+    var t = $('toast');
+    t.hidden = false;
+    setTimeout(function(){ t.hidden = true; }, 2200);
+  }
+}
+</script>
+</body>
+</html>

@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#3b5bdb">
-<title>瑞文标准推理测验 · 60题图形推理</title>
-<meta property="og:title" content="瑞文标准推理测验 · 60题图形推理">
+<title>瑞文智商测试 · 60题图形推理</title>
+<meta property="og:title" content="瑞文智商测试 · 60题图形推理">
 <meta property="og:description" content="A–E 五组共 60 题，非文字图形推理，约 40 分钟，附常模百分位报告。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧩</text></svg>">
-<!-- 瑞文标准推理测验 SPM · 60题 · 纯前端本地计分 · 不收集任何个人信息 -->
+<!-- 瑞文智商测试 · 60题图形推理 · 纯前端本地计分 · 不收集任何个人信息 -->
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
@@ -157,7 +157,7 @@ h1 .accent{background:linear-gradient(135deg,#3b5bdb,#8b5cf6);
   <div id="landing" class="screen">
     <div class="card">
       <div class="brand"><div class="brand-badge">🧩</div></div>
-      <h1>瑞文<span class="accent">标准推理测验</span></h1>
+      <h1>瑞文<span class="accent">智商测试</span></h1>
       <p class="sub">60 题纯图形推理，不看知识、不看学历，<br>测的是你发现规律、解决问题的能力。</p>
 
       <div class="meta-row">
@@ -212,7 +212,7 @@ h1 .accent{background:linear-gradient(135deg,#3b5bdb,#8b5cf6);
 <script src="raven.js"></script>
 <script>
 /* ============================================================
- * 瑞文测验页面逻辑
+ * 瑞文智商测试页面逻辑
  * 依赖 raven.js（QUESTIONS / calculate / AGE_OPTIONS / SET_INFO）
  * ============================================================ */
 
@@ -429,7 +429,7 @@ function renderResult(){
   /* ---- 说明 ---- */
   html += '<div class="warn-box">';
   html += '<b>关于这份结果</b><br>';
-  html += '· 瑞文测验测的是<b>图形推理能力</b>，是智力的一部分，不是全部；<br>';
+  html += '· 本测验测的是<b>图形推理能力</b>，是智力的一部分，不是全部；<br>';
   html += '· 常模为「中国城市修订版（1985）」，年代较早，结果仅供参考；<br>';
   html += '· 测验时如果疲劳、分心，会影响成绩，可换个状态重测；<br>';
   html += '· 本结果<b>不构成智力评定或临床诊断</b>，请勿用于入学、招聘等正式用途。';
@@ -521,7 +521,7 @@ function drawRadar(r){
 function copyResult(){
   var r = RAVEN.calculate(answers, ageKey);
   var lines = [];
-  lines.push('【瑞文标准推理测验 · 结果】');
+  lines.push('【瑞文智商测试 · 结果】');
   lines.push('答对：' + r.total + ' / 60（正确率 ' + r.accuracy + '%）');
   lines.push('年龄组：' + ageLabel());
   lines.push('百分等级：' + r.percentile.display);

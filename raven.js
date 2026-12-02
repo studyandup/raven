@@ -262,7 +262,7 @@
     gradeOf: gradeOf,
     selfTest: selfTest,
     meta: {
-      title: '瑞文标准推理测验',
+      title: '瑞文智商测试',
       fullName: "Raven's Standard Progressive Matrices (SPM)",
       itemCount: 60,
       groupCount: 5,
